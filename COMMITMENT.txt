@@ -1,0 +1,41 @@
+AI vs the World Cup — Pre-Tournament Prediction Commitment
+==========================================================
+
+COMMITMENT HASH : sha256:b233af4fa5051a6d1990fb0d8d9ce03c01c4f9aa71629239dcc2d2a55a7b36e6
+GENERATED (UTC) : 2026-05-30T14:52:16Z
+
+This hash is SHA-256 over the canonical serialization of
+data/predictions/pre_tournament/aggregate.json.
+Anyone can recompute it:
+
+    python -c "
+    import json, sys; sys.path.insert(0,'src')
+    from worldcupai.canonical import commitment_hash
+    print(commitment_hash(json.load(open(
+        'data/predictions/pre_tournament/aggregate.json', encoding='utf-8'))))
+    "
+
+--- Model versions (frozen) ---
+anthropic : claude-opus-4-8
+openai    : gpt-5.5
+google    : gemini-3.1-pro-preview
+xai       : grok-4.3
+deepseek  : deepseek-v4-pro
+
+--- Champion picks (awards product / bracket product) ---
+anthropic : France / Argentina  (runner-up: Spain,      top scorer: Kylian Mbappé)
+openai    : France / France     (runner-up: Spain,      top scorer: Kylian Mbappé)
+google    : France / France     (runner-up: Spain,      top scorer: Kylian Mbappé)
+xai       : France / France     (runner-up: Argentina,  top scorer: L. Messi)
+deepseek  : France / France     (runner-up: Spain,      top scorer: Kylian Mbappé)
+
+Note: each model committed two champion answers — one in its awards product,
+one as the winner of its full bracket. Anthropic's two disagree (France in
+awards, Argentina in the bracket); that inconsistency is itself committed
+and graded as-is. OpenAI's awards used FIFA codes (FRA/ESP) — shown here as
+names; the committed JSON is unchanged.
+
+--- Coverage ---
+72 group-stage match predictions per model (full 3-way distributions)
+1  tournament awards prediction per model
+1  full bracket to the champion per model
